@@ -70,7 +70,7 @@ jobs:
           php-version: ${{ matrix.php-version }}
           coverage: ${{ matrix.coverage }}
 
-      - uses: typisttech/.github/.github/actions/composer-install@b47d0d4a4ee68f942149ec70104569519cbb9a4f # v9.4.3
+      - uses: typisttech/.github/.github/actions/composer-install@fff1a4a3c5b3cf1f8618cf68600f0603a8c4236e # v9.5.0
         with:
           prefer: ${{ matrix.prefer }}
 
