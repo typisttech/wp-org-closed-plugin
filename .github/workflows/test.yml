@@ -60,7 +60,6 @@ jobs:
             coverage: xdebug
     runs-on: ubuntu-26.04
     steps:
-      # Not running in background because of unknown GitHub Actions issues.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -143,7 +142,6 @@ jobs:
     env:
       GOFLAGS: '-mod=mod'
     steps:
-      # Not running in background because of unknown GitHub Actions issues.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
