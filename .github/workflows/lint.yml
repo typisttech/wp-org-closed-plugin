@@ -35,10 +35,9 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: typisttech/.github/.github/workflows/lint-go.yml@fff1a4a3c5b3cf1f8618cf68600f0603a8c4236e # v9.5.0
+    uses: typisttech/.github/.github/workflows/lint-go.yml@ce6e63ae544db5f5c5247f4310893a1a48958db9
     with:
       golangci-lint: true
-      golangci-lint-version-file: .tool-versions
 
   wait-for-all-lint:
     if: cancelled() || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'failure')
