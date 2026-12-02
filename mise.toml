@@ -1,6 +1,9 @@
 [env]
 GOFLAGS = '-mod=mod'
 
+[tools]
+golangci-lint = { version = "2.15", lazy = true }
+
 ####################################
 #
 # Test
