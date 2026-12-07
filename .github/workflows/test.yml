@@ -19,7 +19,7 @@ jobs:
   php-matrix:
     permissions:
       contents: read
-    uses: typisttech/.github/.github/workflows/php-matrix.yml@b68fc1eb6e2c112dea64e79f8405532ec8eeba7b # v10.0.0
+    uses: typisttech/.github/.github/workflows/php-matrix.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
 
   test:
     needs:
@@ -57,7 +57,7 @@ jobs:
           php-version: ${{ matrix.php-version }}
           coverage: ${{ matrix.coverage }}
 
-      - uses: typisttech/.github/.github/actions/composer-install@b68fc1eb6e2c112dea64e79f8405532ec8eeba7b # v10.0.0
+      - uses: typisttech/.github/.github/actions/composer-install@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
         with:
           prefer: ${{ matrix.prefer }}
 
