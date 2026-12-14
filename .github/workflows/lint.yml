@@ -21,12 +21,12 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: typisttech/.github/.github/workflows/lint-actions.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
+    uses: typisttech/.github/.github/workflows/lint-actions.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
 
   php:
     permissions:
       contents: read
-    uses: typisttech/.github/.github/workflows/lint-php.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
+    uses: typisttech/.github/.github/workflows/lint-php.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
     with:
       phpstan: true
 
@@ -35,7 +35,7 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: typisttech/.github/.github/workflows/lint-go.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
+    uses: typisttech/.github/.github/workflows/lint-go.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
     with:
       golangci-lint: true
 
