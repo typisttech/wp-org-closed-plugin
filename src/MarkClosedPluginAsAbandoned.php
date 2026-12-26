@@ -74,7 +74,7 @@ readonly class MarkClosedPluginAsAbandoned
         $this->client->warmCache(...$slugs);
     }
 
-    public function __invoke(CompletePackageInterface $package): void
+    public function __invoke(CompletePackageInterface $package, bool $warn = true): void
     {
         $this->io->debug(
             "Checking whether <info>{$package->getPrettyName()}</info> is closed on https://wordpress.org"
@@ -101,9 +101,11 @@ readonly class MarkClosedPluginAsAbandoned
         }
 
         $package->setAbandoned(true);
-        $this->io->warning(
-            "Package {$package->getPrettyName()} is abandoned because https://wordpress.org/plugins/{$slug} has been closed, you should avoid using it. No replacement was suggested."
-        );
+        if ($warn) {
+            $this->io->warning(
+                "Package {$package->getPrettyName()} is abandoned because https://wordpress.org/plugins/{$slug} has been closed, you should avoid using it. No replacement was suggested."
+            );
+        }
     }
 
     private function slug(string ...$urls): ?string
