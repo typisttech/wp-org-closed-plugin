@@ -17,8 +17,10 @@ use Composer\Package\PackageInterface;
 use Composer\Plugin\PluginEvents;
 use Composer\Plugin\PluginInterface;
 use Composer\Plugin\PreCommandRunEvent;
+use Composer\Repository\RepositoryUtils;
 use Composer\Script\Event as ScriptEvent;
 use Composer\Script\ScriptEvents;
+use Composer\Util\Platform;
 
 class Plugin implements EventSubscriberInterface, PluginInterface
 {
@@ -125,13 +127,34 @@ class Plugin implements EventSubscriberInterface, PluginInterface
 
     public function markClosedInstalledPackages(PreCommandRunEvent $event): void
     {
-        if ($event->getCommand() !== 'audit' || (bool) $event->getInput()->getOption('locked')) {
+        $input = $event->getInput();
+        if ($event->getCommand() !== 'audit' || (bool) $input->getOption('locked')) {
             return;
         }
 
         $localRepository = $this->composer->getRepositoryManager()->getLocalRepository();
+        $packages = $localRepository->getPackages();
+        $rootPackage = $this->composer->getPackage();
 
-        $this->markClosedPackagesIfNotAlready($localRepository->getPackages(), warn: false);
+        // Composer applies COMPOSER_NO_DEV after dispatching PRE_COMMAND_RUN.
+        $noDev = (bool) $input->getOption('no-dev') || (bool) Platform::getEnv('COMPOSER_NO_DEV');
+        if ($noDev) {
+            $packages = RepositoryUtils::filterRequiredPackages($packages, $rootPackage);
+        }
+
+        if ($input->hasOption('direct') && (bool) $input->getOption('direct')) {
+            $requires = $rootPackage->getRequires();
+            if (! $noDev) {
+                $requires = array_merge($requires, $rootPackage->getDevRequires());
+            }
+
+            $packages = array_filter(
+                $packages,
+                static fn ($package) => array_intersect_key($requires, array_flip($package->getNames())) !== [],
+            );
+        }
+
+        $this->markClosedPackagesIfNotAlready($packages, warn: false);
     }
 
     /** @param PackageInterface[] $packages */
