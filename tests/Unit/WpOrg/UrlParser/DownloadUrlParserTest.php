@@ -37,7 +37,13 @@ describe(DownloadUrlParser::class, function (): void {
                 ['https://downloads.wordpress.org/plugins/foobar.zip', 'foobar'],
                 ['https://downloads.wordpress.org/plugins/foobar.zip/', 'foobar'],
 
+                ['https://Downloads.WordPress.org/plugin/Foo-Bar.1.2.3.zip', 'Foo-Bar'],
+
                 // Invalid.
+                ['https://Downloads.WordPress.org.example.com/plugin/foo-bar.zip', null],
+                ['https://Downloads.WordPress.org/Plugin/foo-bar.zip', null],
+                ['https://Downloads.WordPress.org:invalid/plugin/foo-bar.zip', null],
+                ['/plugin/foo-bar.zip', null],
                 ['https://downloads.wordpress.org/themes/twentytwentyfive.1.0.zip', null],
                 ['https://downloads.wordpress.org/theme/twentytwentyfive.1.0.zip', null],
                 ['https://wordpress.org/plugin/foo-bar.1.2.3.zip', null],

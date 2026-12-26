@@ -38,7 +38,12 @@ describe(SvnUrlParser::class, function (): void {
                 ['https://plugins.svn.wordpress.org/foo-bar/trunk/src/baz/', 'foo-bar'],
                 ['https://plugins.svn.wordpress.org/foo-bar/trunk/src/baz', 'foo-bar'],
 
+                ['https://Plugins.SVN.WordPress.org/Foo-Bar/trunk/', 'Foo-Bar'],
+
                 // Invalid.
+                ['https://Plugins.SVN.WordPress.org.example.com/foo-bar/', null],
+                ['https://Plugins.SVN.WordPress.org:invalid/foo-bar/', null],
+                ['/foo-bar/', null],
                 ['https://themes.svn.wordpress.org/foo-bar/', null],
                 ['https://themes.svn.wordpress.org/foo-bar', null],
                 ['https://plugins.svn.wordpress.org/', null],
