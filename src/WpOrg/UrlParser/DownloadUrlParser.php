@@ -50,6 +50,7 @@ readonly class DownloadUrlParser implements UrlParserInterface
         [$slug] = explode('.', $zip);
         $slug = trim($slug);
 
+        // WordPress.org serves mixed-case ZIP filenames, but its API requires lowercase slugs.
         return $slug === '' ? null : strtolower($slug);
     }
 }
