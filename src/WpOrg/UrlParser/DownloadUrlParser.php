@@ -50,6 +50,6 @@ readonly class DownloadUrlParser implements UrlParserInterface
         [$slug] = explode('.', $zip);
         $slug = trim($slug);
 
-        return $slug === '' ? null : $slug;
+        return $slug === '' ? null : strtolower($slug);
     }
 }

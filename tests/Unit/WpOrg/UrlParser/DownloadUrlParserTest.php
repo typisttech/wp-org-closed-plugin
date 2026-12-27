@@ -37,7 +37,8 @@ describe(DownloadUrlParser::class, function (): void {
                 ['https://downloads.wordpress.org/plugins/foobar.zip', 'foobar'],
                 ['https://downloads.wordpress.org/plugins/foobar.zip/', 'foobar'],
 
-                ['https://Downloads.WordPress.org/plugin/Foo-Bar.1.2.3.zip', 'Foo-Bar'],
+                ['https://Downloads.WordPress.org/plugin/akismet.5.3.zip', 'akismet'],
+                ['https://downloads.wordpress.org/plugin/Akismet.5.3.zip', 'akismet'],
 
                 // Invalid.
                 ['https://Downloads.WordPress.org.example.com/plugin/foo-bar.zip', null],

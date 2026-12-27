@@ -22,7 +22,7 @@ exec composer install
                 "version": "1.0",
                 "dist": {
                     "type": "zip",
-                    "url": "https://downloads.wordpress.org/plugin/better-delete-revision.1.0.zip"
+                    "url": "https://Downloads.WordPress.org/plugin/Better-Delete-Revision.1.0.zip"
                 }
             }
         }
