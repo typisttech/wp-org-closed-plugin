@@ -23,7 +23,7 @@ readonly class DownloadUrlParser implements UrlParserInterface
     public function slug(string $url): ?string
     {
         $host = parse_url($url, PHP_URL_HOST);
-        if ($host !== self::HOST) {
+        if (! is_string($host) || strcasecmp($host, self::HOST) !== 0) {
             return null;
         }
 
@@ -50,6 +50,7 @@ readonly class DownloadUrlParser implements UrlParserInterface
         [$slug] = explode('.', $zip);
         $slug = trim($slug);
 
-        return $slug === '' ? null : $slug;
+        // WordPress.org serves mixed-case ZIP filenames, but its API requires lowercase slugs.
+        return $slug === '' ? null : strtolower($slug);
     }
 }

@@ -19,7 +19,7 @@ readonly class SvnUrlParser implements UrlParserInterface
     public function slug(string $url): ?string
     {
         $host = parse_url($url, PHP_URL_HOST);
-        if ($host !== self::HOST) {
+        if (! is_string($host) || strcasecmp($host, self::HOST) !== 0) {
             return null;
         }
 
