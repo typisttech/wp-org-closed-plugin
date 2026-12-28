@@ -1,0 +1,103 @@
+env COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_DISABLE_NETWORK=1
+mkdir cache/wp-org-closed-plugin
+cp open cache/wp-org-closed-plugin/fixture-plugin.txt
+exec composer config repositories.wp-org-closed-plugin path $PWD
+exec composer install
+cp composer.lock composer.lock.before
+cp vendor/composer/installed.json installed.json.before
+
+exec composer audit --format=json
+stdout '"abandoned": \[\]'
+
+cp closed cache/wp-org-closed-plugin/fixture-plugin.txt
+! exec composer audit --format=json
+[composer:2.11] cmp stdout golden.out
+[!composer:2.11] cmp stdout golden.v2.10.out
+! stderr 'has been closed'
+
+rm cache/wp-org-closed-plugin/fixture-plugin.txt
+exec composer audit --no-dev --format=json
+stdout '"abandoned": \[\]'
+! stderr 'has been closed'
+! exists cache/wp-org-closed-plugin/fixture-plugin.txt
+
+env COMPOSER_NO_DEV=1
+exec composer audit --format=json
+stdout '"abandoned": \[\]'
+! exists cache/wp-org-closed-plugin/fixture-plugin.txt
+env COMPOSER_NO_DEV=0
+
+[composer:2.11] exec composer audit --direct --format=json
+[composer:2.11] stdout '"abandoned": \[\]'
+[composer:2.11] ! exists cache/wp-org-closed-plugin/fixture-plugin.txt
+
+exec composer audit --locked --format=json
+stdout '"abandoned": \[\]'
+stderr 'Skipped checking for closed plugins because of --locked\.'
+! exists cache/wp-org-closed-plugin/fixture-plugin.txt
+cmp composer.lock composer.lock.before
+cmp vendor/composer/installed.json installed.json.before
+
+-- composer.json --
+{
+    "name": "test/example",
+    "version": "0.0.1",
+    "require": {
+        "typisttech/wp-org-closed-plugin": "@dev"
+    },
+    "require-dev": {
+        "test/dev-dependency": "1.0"
+    },
+    "repositories": [
+        { "packagist.org": false },
+        {
+            "type": "package",
+            "package": [
+                {
+                    "name": "test/dev-dependency",
+                    "version": "1.0",
+                    "type": "metapackage",
+                    "require": {
+                        "test/fixture-plugin": "1.0"
+                    }
+                },
+                {
+                    "name": "test/fixture-plugin",
+                    "version": "1.0",
+                    "type": "metapackage",
+                    "dist": {
+                        "type": "zip",
+                        "url": "https://downloads.wordpress.org/plugin/fixture-plugin.1.0.zip"
+                    }
+                }
+            ]
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "typisttech/wp-org-closed-plugin": true
+        }
+    }
+}
+-- open --
+open
+-- closed --
+closed
+-- golden.out --
+{
+    "advisories": [],
+    "abandoned": {
+        "test/fixture-plugin": null
+    },
+    "filter": [],
+    "cooldown": []
+}
+-- golden.v2.10.out --
+{
+    "advisories": [],
+    "abandoned": {
+        "test/fixture-plugin": null
+    },
+    "filter": []
+}

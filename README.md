@@ -26,6 +26,8 @@
 
 Once [installed](#installation), use `composer` as usual.
 
+`composer audit` checks installed WordPress.org plugins for closure and reports closed plugins as abandoned, including plugins that closed after installation. The [10-minute cache](#cache) can delay when a new closure appears in audit results.
+
 ```console
 $ composer audit
 No security vulnerability advisories found.
@@ -139,7 +141,7 @@ You should do your own research to find suitable replacements.
 ### Locked File
 
 Since plugin closure might be temporary, `WP Org Closed Plugin` does not modify `composer.lock`.
-Thus, `$ composer audit --locked` will not report closed plugins.
+`composer audit --locked` reads package information from the lock file and skips WordPress.org closure checks.
 
 ```console
 $ composer audit --locked

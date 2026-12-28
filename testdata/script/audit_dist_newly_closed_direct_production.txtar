@@ -1,0 +1,50 @@
+env COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_DISABLE_NETWORK=1
+mkdir cache/wp-org-closed-plugin
+cp open cache/wp-org-closed-plugin/fixture-plugin.txt
+exec composer config repositories.wp-org-closed-plugin path $PWD
+exec composer install
+
+exec composer audit --format=json
+stdout '"abandoned": \[\]'
+
+cp closed cache/wp-org-closed-plugin/fixture-plugin.txt
+! exec composer audit --no-dev --format=json
+stdout '"abandoned": \{\n\s+"test/fixture-plugin": null'
+
+[composer:2.11] ! exec composer audit --direct --format=json
+[composer:2.11] stdout '"abandoned": \{\n\s+"test/fixture-plugin": null'
+
+-- composer.json --
+{
+    "name": "test/example",
+    "version": "0.0.1",
+    "require": {
+        "typisttech/wp-org-closed-plugin": "@dev",
+        "test/fixture-plugin": "1.0"
+    },
+    "repositories": [
+        { "packagist.org": false },
+        {
+            "type": "package",
+            "package": {
+                "name": "test/fixture-plugin",
+                "version": "1.0",
+                "type": "metapackage",
+                "dist": {
+                    "type": "zip",
+                    "url": "https://downloads.wordpress.org/plugin/fixture-plugin.1.0.zip"
+                }
+            }
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "typisttech/wp-org-closed-plugin": true
+        }
+    }
+}
+-- open --
+open
+-- closed --
+closed
