@@ -158,7 +158,9 @@ WordPress.org API responses are cached for 10 minutes.
 If you must clear the cache, delete the `<composer-cache-dir>/wp-org-closed-plugin` directory.
 
 ```sh
-rm -rf $(composer config cache-dir)/wp-org-closed-plugin
+cache_dir=$(composer config cache-dir) &&
+  [ -n "$cache_dir" ] &&
+  rm -rf -- "$cache_dir/wp-org-closed-plugin"
 ```
 
 ### Why `allow_self_signed` when connecting to `https://api.wordpress.org`?
